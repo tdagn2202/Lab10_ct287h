@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FinalLabWeb")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+12cb2f98eeef3768763ded095ae37b56c26fcc2d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4feff18c9bf3c1b18a8eced0634230d3b723faea")]
 [assembly: System.Reflection.AssemblyProductAttribute("FinalLabWeb")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FinalLabWeb")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,387 @@
+@model FinalLabWeb.Models.Staff
+@{
+    ViewData["Title"] = "Add New Staff";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "primary-dark": "#2563EB",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E293B",
+                        "text-primary-light": "#0F172A",
+                        "text-primary-dark": "#F1F5F9",
+                        "text-secondary-light": "#64748B",
+                        "text-secondary-dark": "#94A3B8",
+                        "border-light": "#E2E8F0",
+                        "border-dark": "#334155",
+                        "accent": "#8B5CF6",
+                        "success": "#10B981",
+                        "error": "#EF4444"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.875rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+                        'soft-dark': '0 2px 15px -3px rgba(0, 0, 0, 0.3), 0 10px 20px -2px rgba(0, 0, 0, 0.2)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .validation-error {
+            color: #EF4444;
+            font-size: 0.8125rem;
+            margin-top: 0.375rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .validation-error::before {
+            content: "⚠";
+            font-size: 1rem;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94A3B8;
+            pointer-events: none;
+        }
+
+        .dark .input-icon {
+            color: #64748B;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-upload-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            border: 2px dashed #CBD5E1;
+            border-radius: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #F8FAFC;
+        }
+
+        .dark .file-upload-label {
+            border-color: #475569;
+            background: #1E293B;
+        }
+
+        .file-upload-label:hover {
+            border-color: #3B82F6;
+            background: #EFF6FF;
+        }
+
+        .dark .file-upload-label:hover {
+            border-color: #3B82F6;
+            background: #1E3A8A;
+        }
+
+        .file-upload-label.has-file {
+            border-color: #10B981;
+            background: #ECFDF5;
+        }
+
+        .dark .file-upload-label.has-file {
+            border-color: #10B981;
+            background: #064E3B;
+        }
+
+        .preview-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 0.875rem;
+            object-fit: cover;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark">
+    <div class="min-h-screen flex flex-col">
+
+
+        <main class="flex-grow container mx-auto p-4 sm:p-6 lg:p-8">
+            <div class="max-w-4xl mx-auto">
+                <!-- Page Title -->
+                <div class="mb-6">
+                    <h2 class="text-3xl font-bold text-text-primary-light dark:text-text-primary-dark mb-2">Add New
+                        Staff Member</h2>
+                    <p class="text-text-secondary-light dark:text-text-secondary-dark">Fill in the information below to
+                        add a new staff member to the system.</p>
+                </div>
+
+                <div
+                    class="bg-card-light dark:bg-card-dark rounded-2xl shadow-soft dark:shadow-soft-dark overflow-hidden">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data" id="staffForm"
+                        class="p-6 md:p-8">
+
+                        <!-- Validation Summary -->
+                        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                        {
+                            <div asp-validation-summary="All"
+                                class="mb-6 bg-red-50 dark:bg-red-900/20 border-l-4 border-error text-error px-5 py-4 rounded-lg text-sm">
+                            </div>
+                        }
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- ID Field -->
+                            <div class="relative">
+                                <label asp-for="StaffId"
+                                    class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">
+                                    Staff ID <span class="text-error">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="input-icon material-icons-outlined text-xl">badge</span>
+                                    <input asp-for="StaffId"
+                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark transition-all"
+                                        placeholder="e.g., EMP001" />
+                                </div>
+                                <span asp-validation-for="StaffId" class="validation-error"></span>
+                            </div>
+
+                            <!-- Name Field -->
+                            <div class="relative">
+                                <label asp-for="Name"
+                                    class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">
+                                    Full Name <span class="text-error">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="input-icon material-icons-outlined text-xl">person</span>
+                                    <input asp-for="Name"
+                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark transition-all"
+                                        placeholder="e.g., John Doe" />
+                                </div>
+                                <span asp-validation-for="Name" class="validation-error"></span>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div class="relative">
+                                <label asp-for="Email"
+                                    class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">
+                                    Email Address <span class="text-error">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="input-icon material-icons-outlined text-xl">email</span>
+                                    <input asp-for="Email" type="email"
+                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark transition-all"
+                                        placeholder="john.doe@company.com" />
+                                </div>
+                                <span asp-validation-for="Email" class="validation-error"></span>
+                            </div>
+
+                            <!-- Phone Field -->
+                            <div class="relative">
+                                <label asp-for="Phone"
+                                    class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">
+                                    Phone Number <span class="text-error">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="input-icon material-icons-outlined text-xl">phone</span>
+                                    <input asp-for="Phone" type="tel"
+                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark transition-all"
+                                        placeholder="+1 (555) 123-4567" />
+                                </div>
+                                <span asp-validation-for="Phone" class="validation-error"></span>
+                            </div>
+
+                            <!-- Start Date Field -->
+                            <div class="relative md:col-span-2">
+                                <label asp-for="StartDate"
+                                    class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-2">
+                                    Starting Date <span class="text-error">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="input-icon material-icons-outlined text-xl">calendar_today</span>
+                                    <input asp-for="StartDate" type="date"
+                                        class="w-full pl-11 pr-4 py-3 bg-gray-50 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary text-text-primary-light dark:text-text-primary-dark transition-all" />
+                                </div>
+                                <span asp-validation-for="StartDate" class="validation-error"></span>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload Section -->
+                        <div class="mt-8">
+                            <label
+                                class="block text-sm font-semibold text-text-primary-light dark:text-text-primary-dark mb-3">
+                                Profile Photo
+                            </label>
+
+                            <div class="file-upload-wrapper">
+                                <input type="file" name="photo" id="photoInput" class="file-upload-input"
+                                    accept="image/*" onchange="handleFileSelect(event)" />
+                                <label for="photoInput" id="fileLabel" class="file-upload-label">
+                                    <div class="text-center">
+                                        <span
+                                            class="material-icons-outlined text-5xl text-text-secondary-light dark:text-text-secondary-dark mb-3">cloud_upload</span>
+                                        <p class="text-text-primary-light dark:text-text-primary-dark font-medium mb-1">
+                                            Click to upload or drag and drop</p>
+                                        <p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">PNG,
+                                            JPG or GIF (MAX. 5MB)</p>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Image Preview -->
+                            <div id="imagePreview" class="mt-4 hidden">
+                                <div
+                                    class="flex items-center justify-between bg-gray-50 dark:bg-gray-800 p-4 rounded-xl border border-border-light dark:border-border-dark">
+                                    <div class="flex items-center gap-4">
+                                        <img id="previewImg" src="" alt="Preview" class="preview-image" />
+                                        <div>
+                                            <p class="font-medium text-text-primary-light dark:text-text-primary-dark"
+                                                id="fileName"></p>
+                                            <p class="text-xs text-text-secondary-light dark:text-text-secondary-dark"
+                                                id="fileSize"></p>
+                                        </div>
+                                    </div>
+                                    <button type="button" onclick="removeFile()"
+                                        class="text-error hover:text-red-700 transition-colors">
+                                        <span class="material-icons-outlined">close</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div
+                            class="flex flex-col sm:flex-row justify-end items-center gap-3 mt-10 pt-6 border-t border-border-light dark:border-border-dark">
+                            <a asp-action="Index"
+                                class="w-full sm:w-auto px-6 py-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark bg-gray-100 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 text-center">
+                                Cancel
+                            </a>
+                            <button type="submit"
+                                class="w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3 px-8 rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
+                                <span class="material-symbols-outlined text-xl">save</span>
+                                Save Staff Member
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+
+        <footer class="py-6 border-t border-border-light dark:border-border-dark mt-12">
+            <div class="text-center text-sm text-text-secondary-light dark:text-text-secondary-dark">
+                © 2025 HR Staff Management System. All rights reserved.
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('fileName').textContent = file.name;
+                    document.getElementById('fileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('imagePreview').classList.remove('hidden');
+                    document.getElementById('fileLabel').classList.add('has-file');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeFile() {
+            document.getElementById('photoInput').value = '';
+            document.getElementById('imagePreview').classList.add('hidden');
+            document.getElementById('fileLabel').classList.remove('has-file');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Drag and drop functionality
+        const fileLabel = document.getElementById('fileLabel');
+        const fileInput = document.getElementById('photoInput');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, () => {
+                fileLabel.style.borderColor = '#3B82F6';
+                fileLabel.style.background = '#EFF6FF';
+            }, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            fileLabel.addEventListener(eventName, () => {
+                fileLabel.style.borderColor = '';
+                fileLabel.style.background = '';
+            }, false);
+        });
+
+        fileLabel.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            fileInput.files = files;
+            handleFileSelect({ target: fileInput });
+        }, false);
+    </script>
+</body>
+
+</html>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Coming Soon";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;600;700"
+        rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3B82F6",
+                        "background-light": "#F8FAFC",
+                        "background-dark": "#0F172A",
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E293B",
+                        "text-primary-light": "#0F172A",
+                        "text-primary-dark": "#F1F5F9",
+                        "text-secondary-light": "#64748B",
+                        "text-secondary-dark": "#94A3B8",
+                        "border-light": "#E2E8F0",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.875rem",
+                    },
+                    boxShadow: {
+                        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+                        'soft-dark': '0 2px 15px -3px rgba(0, 0, 0, 0.3), 0 10px 20px -2px rgba(0, 0, 0, 0.2)',
+                    }
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-text-primary-light dark:text-text-primary-dark">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-card-light dark:bg-card-dark shadow-sm border-b border-border-light dark:border-border-dark">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <h1 class="text-xl font-bold text-text-primary-light dark:text-text-primary-dark">FinalLabWeb</h1>
+                    <nav class="flex items-center space-x-6 text-sm font-medium">
+                        <a href="/"
+                            class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary transition-colors">Home</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-grow flex items-center justify-center p-4 sm:p-6 lg:p-8">
+            <div class="max-w-2xl w-full text-center">
+                <!-- Icon -->
+                <div class="flex justify-center mb-8">
+                    <div class="float-animation bg-blue-100 dark:bg-blue-900/30 p-8 rounded-full">
+                        <span class="material-symbols-outlined text-primary"
+                            style="font-size: 120px;">construction</span>
+                    </div>
+                </div>
+
+                <!-- Card -->
+                <div class="bg-card-light dark:bg-card-dark rounded-2xl shadow-soft dark:shadow-soft-dark p-8 md:p-12">
+                    <h1 class="text-4xl md:text-5xl font-bold text-text-primary-light dark:text-text-primary-dark mb-4">
+                        Coming Soon
+                    </h1>
+                    <p class="text-xl text-text-secondary-light dark:text-text-secondary-dark mb-8">
+                        This feature is currently under development and will be available soon.
+                    </p>
+
+                    <div
+                        class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-primary text-2xl flex-shrink-0">info</span>
+                            <div class="text-left">
+                                <h3 class="font-semibold text-text-primary-light dark:text-text-primary-dark mb-1">
+                                    We're working on it!
+                                </h3>
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">
+                                    Our team is actively developing this feature. Check back soon for updates.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                        <a href="javascript:history.back()"
+                            class="inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-text-secondary-light dark:text-text-secondary-dark bg-gray-100 dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200">
+                            <span class="material-symbols-outlined text-xl">arrow_back</span>
+                            Go Back
+                        </a>
+                        <a href="/"
+                            class="inline-flex items-center justify-center gap-2 bg-primary text-white font-semibold py-3 px-6 rounded-xl hover:bg-blue-600 transition-all duration-200">
+                            <span class="material-symbols-outlined text-xl">home</span>
+                            Back to Home
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="py-6 border-t border-border-light dark:border-border-dark">
+            <div class="text-center text-sm text-text-secondary-light dark:text-text-secondary-dark">
+                © 2025 HR Staff Management System. All rights reserved.
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

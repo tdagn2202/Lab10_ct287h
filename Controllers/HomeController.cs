@@ -13,6 +13,12 @@ public class HomeController : Controller
         _logger = logger;
     }
 
+     public IActionResult ComingSoon()
+    {
+        Response.StatusCode = 404; // Keep the 404 status code
+        return View();
+    }
+
     public IActionResult Index()
     {
         return View();

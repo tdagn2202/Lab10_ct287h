@@ -45,3 +45,4 @@ D:\CODE\FinalLabWeb\bin\Debug\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
 D:\CODE\FinalLabWeb\bin\Debug\net8.0\System.Diagnostics.DiagnosticSource.dll
 D:\CODE\FinalLabWeb\obj\Debug\net8.0\FinalLabWeb.csproj.AssemblyReference.cache
 D:\CODE\FinalLabWeb\obj\Debug\net8.0\FinalLab.53EA0827.Up2Date
+D:\CODE\FinalLabWeb\obj\Debug\net8.0\FinalLabWeb.sourcelink.json
